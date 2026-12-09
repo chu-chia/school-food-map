@@ -42,7 +42,7 @@ const collator = new Intl.Collator('zh-Hant-TW');
 // 沒有平均花費時，以價位區間的下限估計
 const spendOf = (shop: Shop) => shop.averageSpend ?? priceInfo[shop.price].min;
 
-/** 主排序鍵相同時依 zone、name 排序，確保順序固定 */
+/** 主排序鍵相同時依 zone、name、branch、id 排序，確保順序固定（連鎖店同名同區也一樣） */
 export function sortShops(shops: Shop[], sort: SortKey = 'walk', origin?: LatLng): Shop[] {
   const key: (s: Shop) => number =
     sort === 'spend'
@@ -52,6 +52,11 @@ export function sortShops(shops: Shop[], sort: SortKey = 'walk', origin?: LatLng
         : (s) => s.walkMinutes ?? Number.POSITIVE_INFINITY;
 
   return [...shops].sort(
-    (a, b) => key(a) - key(b) || a.zone.localeCompare(b.zone) || collator.compare(a.name, b.name),
+    (a, b) =>
+      key(a) - key(b) ||
+      a.zone.localeCompare(b.zone) ||
+      collator.compare(a.name, b.name) ||
+      collator.compare(a.branch ?? '', b.branch ?? '') ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
 }
