@@ -7,13 +7,16 @@ type XY = [number, number];
 
 export function voronoiCells(centers: LatLng[], bbox: { south: number; west: number; north: number; east: number }): LatLng[][] {
   const k = Math.cos((((bbox.south + bbox.north) / 2) * Math.PI) / 180);
-  const toXY = (p: LatLng): XY => [p.lng * k, p.lat];
-  const toLatLng = ([x, y]: XY): LatLng => ({ lat: y, lng: x / k });
+  // 以範圍中心為原點：直接用經緯度（約 121、25）做平方相減會吃掉精度，中心點很近時區塊會算成空的
+  const lat0 = (bbox.south + bbox.north) / 2;
+  const lng0 = (bbox.west + bbox.east) / 2;
+  const toXY = (p: LatLng): XY => [(p.lng - lng0) * k, p.lat - lat0];
+  const toLatLng = ([x, y]: XY): LatLng => ({ lat: y + lat0, lng: x / k + lng0 });
   const rect: XY[] = [
-    [bbox.west * k, bbox.south],
-    [bbox.east * k, bbox.south],
-    [bbox.east * k, bbox.north],
-    [bbox.west * k, bbox.north],
+    toXY({ lat: bbox.south, lng: bbox.west }),
+    toXY({ lat: bbox.south, lng: bbox.east }),
+    toXY({ lat: bbox.north, lng: bbox.east }),
+    toXY({ lat: bbox.north, lng: bbox.west }),
   ];
   const cs = centers.map(toXY);
 
