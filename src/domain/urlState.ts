@@ -31,7 +31,8 @@ export function parseFilters(params: URLSearchParams): Filters {
     zone: pickList(params.get('zone'), ZONE_IDS),
     types: pickList(params.get('types'), SHOP_TYPES),
     tags: pickList(params.get('tags'), SHOP_TAGS),
-    q: (params.get('q') ?? '').slice(0, 50),
+    // 以字元（code point）計算，避免把 emoji 切成半個
+    q: Array.from(params.get('q') ?? '').slice(0, 50).join(''),
     open: params.get('open') === '1',
     pick: params.get('pick') === '1',
     sort: pickOne(params.get('sort'), SORT_KEYS) ?? DEFAULT_FILTERS.sort,
