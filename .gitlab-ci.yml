@@ -1,0 +1,31 @@
+# 流程：lint(型別檢查) → test → 驗證資料 → build → 部署到 GitLab Pages（開發文件 §15）
+image: node:24
+
+cache:
+  key:
+    files: [package-lock.json]
+  paths: [.npm/]
+
+stages: [check, deploy]
+
+check:
+  stage: check
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run typecheck
+    - npm run test:tz
+    - npm run validate:data
+
+pages:
+  stage: deploy
+  script:
+    - npm ci --cache .npm --prefer-offline
+    - npm run build
+    # SPA：直接開啟 /shop/xxx 時 GitLab Pages 找不到檔案會回傳 404.html，讓它也載入網站
+    - cp dist/index.html dist/404.html
+    # GitLab Pages 固定發布 public/ 資料夾（與 Vite 的 public/ 同名，所以先移開再改名）
+    - rm -rf public && mv dist public
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

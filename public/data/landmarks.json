@@ -1,0 +1,47 @@
+[
+  {
+    "id": "campus-gate",
+    "name": "北商大正門",
+    "kind": "campus",
+    "location": {
+      "lat": 25.041766,
+      "lng": 121.525719
+    }
+  },
+  {
+    "id": "mrt-shandaosi",
+    "name": "善導寺站",
+    "kind": "mrt",
+    "location": {
+      "lat": 25.0447,
+      "lng": 121.5231
+    }
+  },
+  {
+    "id": "mrt-zhongxiao-xinsheng",
+    "name": "忠孝新生站",
+    "kind": "mrt",
+    "location": {
+      "lat": 25.0423,
+      "lng": 121.5328
+    }
+  },
+  {
+    "id": "huashan-1914",
+    "name": "華山1914",
+    "kind": "attraction",
+    "location": {
+      "lat": 25.0441,
+      "lng": 121.5293
+    }
+  },
+  {
+    "id": "taipei-main",
+    "name": "台北車站",
+    "kind": "station",
+    "location": {
+      "lat": 25.0478,
+      "lng": 121.5171
+    }
+  }
+]

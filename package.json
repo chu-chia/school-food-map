@@ -1,0 +1,50 @@
+{
+  "name": "school-food-map",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "test": "vitest run",
+    "test:tz": "TZ=UTC vitest run && TZ=America/New_York vitest run",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "audit:data": "tsx scripts/audit-data.ts",
+    "data:fetch-osm": "tsx scripts/fetch-osm-candidates.ts",
+    "data:import": "tsx scripts/import-sheet.ts",
+    "build:pages": "npm run build && cp dist/index.html dist/404.html",
+    "routes:build": "tsx scripts/build-routes.ts",
+    "zones:build": "tsx scripts/build-zones.ts",
+    "build:netlify": "npm run validate:data && npm run build",
+    "demo": "tsx scripts/demo-tour.ts"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.103.2",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.48.0",
+    "maplibre-gl": "^5.24.0",
+    "papaparse": "^5.7.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-map-gl": "^8.1.3",
+    "react-router": "^8.4.0",
+    "zod": "^4.6.5",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.6.2",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "playwright-core": "^1.63.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.0.1"
+  }
+}

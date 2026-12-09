@@ -1,0 +1,3 @@
+# 資料尚在草稿階段，暫不讓搜尋引擎收錄；正式上線時可改成 Allow: /
+User-agent: *
+Disallow: /
