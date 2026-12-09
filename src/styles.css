@@ -230,8 +230,6 @@ a {
   gap: 12px;
   height: calc(var(--topbar-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 12px 0 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
 }
 
 .brand {
@@ -322,7 +320,6 @@ a {
   width: calc((100% - 8px) / 2);
   border-radius: 999px;
   content: '';
-  background: var(--surface);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent), 0 0 16px var(--neon-glow);
   transform: translateX(0);
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
@@ -369,10 +366,6 @@ a {
   display: grid;
   min-width: 170px;
   padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
 }
 
 .menu-popover a {
@@ -435,17 +428,6 @@ a {
   min-height: 0;
   background: var(--surface);
   border-right: 1px solid var(--border);
-}
-
-.desktop-panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 42px;
-  padding: 5px 10px 5px 16px;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .sheet-handle,
@@ -513,16 +495,8 @@ a {
   padding: 7px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
   font-size: 13px;
   font-weight: 700;
-  box-shadow: var(--shadow-md);
-}
-
-.map-toggle[aria-pressed='true'] {
-  color: var(--accent);
-  border-color: var(--accent);
 }
 
 /* ---------- 搜尋與篩選 ---------- */
@@ -538,10 +512,6 @@ a {
   padding: 10px;
   border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border));
   border-radius: 14px;
-  background:
-    radial-gradient(circle at 100% 0, color-mix(in srgb, var(--neon-violet) 13%, transparent), transparent 42%),
-    linear-gradient(145deg, color-mix(in srgb, var(--neon-cyan) 6%, var(--surface-2)), var(--surface-2));
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent);
 }
 
 .filter-control-row {
@@ -578,7 +548,6 @@ a {
 .desktop-list-collapse {
   flex: 0 0 auto;
   border: 1px solid var(--border);
-  background: var(--surface);
 }
 
 .price-dropdown {
@@ -592,8 +561,6 @@ a {
   min-height: 36px;
   padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  background: linear-gradient(100deg, color-mix(in srgb, var(--neon-cyan) 10%, var(--surface)), color-mix(in srgb, var(--neon-violet) 9%, var(--surface)));
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -639,10 +606,6 @@ a {
   display: grid;
   gap: 4px;
   padding: 6px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
 }
 
 .filter-control-row .price-dropdown-menu {
@@ -679,35 +642,9 @@ a {
   gap: 8px;
 }
 
-.price-option small,
-.filter-label {
+.price-option small {
   color: var(--muted);
   font-size: 12px;
-}
-
-.zone-primary {
-  display: grid;
-  gap: 6px;
-}
-
-.zone-quick {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.filter-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 2px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.filter-label small {
-  font-weight: 400;
-  letter-spacing: 0;
 }
 
 .zone-chip {
@@ -772,7 +709,6 @@ a {
 
 .zone-chip:hover {
   border-color: var(--zone-color);
-  transform: translateY(-1px);
 }
 
 .zone-chip[aria-pressed='true'] {
@@ -805,9 +741,6 @@ a {
   height: 42px;
   padding: 0 12px;
   border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--surface-2);
-  color: var(--muted);
   transition: border-color 0.15s, background 0.15s;
 }
 
@@ -891,11 +824,6 @@ a {
   color: var(--text);
   font-size: 13px;
   white-space: nowrap;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.chip:hover {
-  border-color: var(--accent);
 }
 
 .chip:has(.dot) {
@@ -959,8 +887,6 @@ a {
   display: grid;
   gap: 12px;
   padding: 12px;
-  border-radius: 12px;
-  background: var(--surface-2);
 }
 
 .advanced-filters fieldset,
@@ -1073,19 +999,7 @@ a {
   padding: 12px 48px 12px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
   text-align: left;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
-}
-
-.shop-card:hover {
-  border-color: var(--accent);
-  box-shadow: var(--shadow-md);
-}
-
-.shop-card[aria-current='true'] {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .shop-card-title {
@@ -1382,7 +1296,6 @@ a {
 }
 
 .nav-links a:hover {
-  border-color: var(--accent);
   color: var(--accent);
 }
 
@@ -1441,7 +1354,6 @@ a {
 
 .maplibregl-popup-content {
   border-radius: 12px !important;
-  box-shadow: var(--shadow-lg) !important;
 }
 
 :root[data-theme='dark'] .maplibregl-ctrl-group {
@@ -1616,7 +1528,6 @@ a {
 .wheel-disc {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 12px 28px rgba(79, 70, 229, 0.25));
 }
 
 .wheel-rim {
@@ -1665,7 +1576,6 @@ a {
   color: var(--accent);
   font-size: clamp(16px, 4vw, 22px);
   font-weight: 900;
-  box-shadow: var(--shadow-lg);
   transform: translate(-50%, -50%);
   transition: transform 0.15s;
 }
@@ -1689,13 +1599,11 @@ a {
   color: #fff;
   font-size: 17px;
   font-weight: 800;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
   transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
 }
 
 .spin-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(99, 102, 241, 0.45);
 }
 
 .spin-button:disabled {
@@ -1996,18 +1904,11 @@ a.history-name:hover {
   }
 
   .side-panel {
-    position: absolute;
     top: 20px;
     bottom: 20px;
     left: 20px;
     z-index: 3;
     width: 380px;
-    border: 1px solid color-mix(in srgb, var(--border) 84%, transparent);
-    border-radius: 28px;
-    overflow: hidden;
-    background: color-mix(in srgb, var(--surface) 93%, transparent);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1), 0 22px 52px rgba(15, 23, 42, 0.18);
-    backdrop-filter: blur(22px) saturate(125%);
   }
 
   .detail-panel,
@@ -2052,25 +1953,11 @@ a.history-name:hover {
 
   .zone-heading {
     margin: 0 6px;
-    padding-top: 10px;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(12px);
   }
 
   .shop-card {
     border-color: transparent;
     border-radius: 16px;
-    box-shadow: none;
-  }
-
-  .shop-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 18%, transparent);
-    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
-    box-shadow: none;
-  }
-
-  .shop-card[aria-current='true'] {
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
   }
 
 }
@@ -2131,7 +2018,6 @@ a.history-name:hover {
     display: flex;
   }
 
-  .desktop-panel-heading,
   .desktop-list-collapse,
   .desktop-panel-reopen,
   .desktop-detail-collapse {
@@ -2163,9 +2049,7 @@ a.history-name:hover {
     right: 0;
     bottom: 0;
     height: 78%;
-    border-right: none;
     border-radius: 18px 18px 0 0;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
     padding-bottom: env(safe-area-inset-bottom);
     transform: translateY(calc(100% - var(--sheet-peek) - env(safe-area-inset-bottom)));
     transition: transform 0.25s ease;
@@ -2204,7 +2088,6 @@ a.history-name:hover {
     right: 0;
     width: auto;
     height: 88%;
-    border-right: none;
     border-radius: 18px 18px 0 0;
     padding-bottom: env(safe-area-inset-bottom);
     transform: translateY(calc(100% - var(--detail-peek) - env(safe-area-inset-bottom)));
@@ -2298,13 +2181,6 @@ a.history-name:hover {
   background-image: linear-gradient(145deg, color-mix(in srgb, var(--surface) 97%, var(--neon-violet)), var(--surface));
 }
 
-@media (min-width: 768px) {
-  .side-panel,
-  .detail-panel {
-    animation: neon-panel-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-}
-
 .shop-card,
 .card,
 .map-toggle,
@@ -2317,12 +2193,6 @@ a.history-name:hover {
 .card:hover {
   border-color: color-mix(in srgb, var(--neon-cyan) 52%, var(--border));
   box-shadow: 0 8px 24px color-mix(in srgb, var(--neon-cyan) 14%, transparent), 0 0 0 1px color-mix(in srgb, var(--neon-violet) 16%, transparent);
-}
-
-.shop-card[aria-current='true'] {
-  border-color: var(--neon-cyan);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--neon-cyan) 22%, transparent), 0 0 22px var(--neon-glow);
-  animation: neon-selected 2.4s ease-in-out infinite;
 }
 
 .map-toggle:hover,
@@ -2458,77 +2328,24 @@ a.history-name:hover {
 @media (min-width: 768px) {
   .side-panel,
   .detail-panel {
-    border: 1px solid var(--glass-edge);
     border-right-color: var(--glass-edge-soft);
     border-bottom-color: var(--glass-edge-soft);
-    border-radius: 30px;
-    background:
-      radial-gradient(circle at 4% 0%, rgba(255, 255, 255, 0.54), transparent 24%),
-      linear-gradient(145deg, var(--glass-inner), transparent 28%),
-      var(--glass-panel);
-    box-shadow:
-      inset 0 1px 0 var(--glass-inner),
-      inset 1px 0 0 color-mix(in srgb, var(--glass-inner) 68%, transparent),
-      0 5px 14px var(--glass-shadow-near),
-      0 24px 58px var(--glass-shadow-far);
-    backdrop-filter: blur(28px) saturate(150%);
-    -webkit-backdrop-filter: blur(28px) saturate(150%);
   }
-
-  :root[data-theme='dark'] .side-panel,
-  :root[data-theme='dark'] .detail-panel {
-    background:
-      radial-gradient(circle at 4% 0%, rgba(255, 255, 255, 0.14), transparent 24%),
-      linear-gradient(145deg, var(--glass-inner), transparent 28%),
-      var(--glass-panel);
-  }
-}
-
-.search-box,
-.filter-deck,
-.price-dropdown summary,
-.advanced-trigger,
-.quick-status .chip,
-.desktop-list-collapse,
-.map-toggle {
-  border-color: var(--glass-edge);
-  background: var(--glass-control);
-  box-shadow: inset 0 1px 0 var(--glass-inner), 0 2px 7px rgba(31, 41, 55, 0.06);
 }
 
 .search-box {
   border-radius: 999px;
 }
 
-.filter-deck {
-  border-color: var(--glass-edge);
-  background:
-    linear-gradient(145deg, var(--glass-inner), transparent 36%),
-    color-mix(in srgb, var(--glass-control) 88%, transparent);
-  box-shadow: inset 0 1px 0 var(--glass-inner);
-}
-
 .price-dropdown summary {
   border-radius: 999px;
-  background: var(--glass-control);
 }
 
 .price-dropdown-menu,
 .advanced-filters,
 .menu-popover {
-  border: 1px solid var(--glass-edge);
   border-right-color: var(--glass-edge-soft);
   border-bottom-color: var(--glass-edge-soft);
-  border-radius: 22px;
-  background:
-    linear-gradient(145deg, var(--glass-inner), transparent 30%),
-    var(--glass-menu);
-  box-shadow:
-    inset 0 1px 0 var(--glass-inner),
-    0 5px 14px var(--glass-shadow-near),
-    0 20px 44px var(--glass-shadow-far);
-  backdrop-filter: blur(28px) saturate(150%);
-  -webkit-backdrop-filter: blur(28px) saturate(150%);
 }
 
 .panel-scroll,
@@ -2621,15 +2438,6 @@ a.history-name:hover {
     --glass-menu: rgba(22, 26, 34, 0.98);
     --glass-reading: rgba(22, 26, 34, 0.96);
   }
-
-  .side-panel,
-  .detail-panel,
-  .price-dropdown-menu,
-  .advanced-filters,
-  .menu-popover {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
 }
 
 /* 調色台 Liquid Glass 預設：blur 4 / saturate 190% / alpha .08 / edge .45 / radius 32 */
@@ -2646,14 +2454,6 @@ a.history-name:hover {
   .detail-panel {
     position: absolute;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 32px;
-    background: rgba(20, 22, 30, 0.08);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      0 10px 36px rgba(0, 0, 0, 0.25);
-    -webkit-backdrop-filter: blur(4px) saturate(190%);
-    backdrop-filter: url('#liquid') blur(4px) saturate(190%);
   }
 }
 
@@ -2678,9 +2478,6 @@ a.history-name:hover {
 .quick-status .chip,
 .desktop-list-collapse,
 .map-toggle {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(0, 0, 0, 0.08);
   -webkit-backdrop-filter: blur(4px) saturate(190%);
   backdrop-filter: blur(4px) saturate(190%);
 }
