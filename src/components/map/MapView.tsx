@@ -12,7 +12,7 @@ import Map, {
 import type { GeoJSONSource } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
-import { CAMPUS_CENTER, LABEL_FONT, MAP_STYLE_DARK_URL, MAP_STYLE_URL, VIEW_2D, VIEW_3D } from '../../config/mapStyle';
+import { CAMPUS_CENTER, LABEL_FONT, MAP_BOUNDS, MAP_STYLE_DARK_URL, MAP_STYLE_URL, VIEW_2D, VIEW_3D } from '../../config/mapStyle';
 import { landmarkToFeature, shopToFeature, toFeatureCollection } from '../../domain/geo';
 import { priceInfo } from '../../domain/labels';
 import type { Landmark, OpenInfo, Shop, Zone, ZoneId } from '../../domain/types';
@@ -307,7 +307,7 @@ export function MapView({
       ref={mapRef}
       mapStyle={styleUrl}
       initialViewState={{ longitude: CAMPUS_CENTER.lng, latitude: CAMPUS_CENTER.lat, ...initialView }}
-      maxBounds={[121.5, 25.03, 121.55, 25.058]}
+      maxBounds={MAP_BOUNDS}
       minZoom={14}
       maxPitch={70}
       interactiveLayerIds={['clusters', 'shop-dot', 'shop-price']}
