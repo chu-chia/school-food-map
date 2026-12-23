@@ -1,6 +1,8 @@
 # 北商周邊美食地圖
 
-規格見 `北商美食地圖 開發文件 v2.0.md`。目前進度：M0–M5 完成；店家資料為 926 間**草稿**（尚未實地確認）。
+線上版：https://chu-chia.github.io/school-food-map/
+
+目前進度：M0–M5 完成；店家資料為 926 間**草稿**（尚未實地確認）。
 
 ## 指令
 
@@ -15,7 +17,7 @@ npm run data:import    # 試算表 CSV（data/shops.csv）→ public/data/shops.
 npm run routes:build   # 計算北商正門到每間店的步行路線 → public/data/routes/（匯入新資料後要重跑）
 npm run zones:build    # 產生區域範圍 zones.geojson 與北商校區輪廓 campus.geojson
 npm run build          # 型別檢查 + 正式建置
-npm run build:pages    # 建置並產生 404.html（GitLab Pages 用；CI 會自動執行）
+npm run build:pages    # 建置並產生 404.html（GitHub／GitLab Pages 用；CI 會自動執行）
 npm run demo           # 自動操作本機網站示範功能，錄介紹影片用（會自動啟動開發伺服器；參數見 scripts/demo-tour.ts 開頭）
 ```
 
@@ -47,20 +49,19 @@ npm run demo           # 自動操作本機網站示範功能，錄介紹影片�
 - **收藏**：星號按鈕，存在瀏覽器（localStorage）；「只看收藏」篩選
 - **深色模式**：跟隨系統／淺色／深色，地圖也會換成深色底圖（深色底圖沒有內建 3D 建築，由程式補上）
 - **照片**：資料有 `photos` 時在資訊卡顯示並標示攝影者
-- **部署**：`.gitlab-ci.yml` 推到預設分支就會檢查並部署到 GitLab Pages，支援子路徑與直接開啟店家網址
+- **部署**：推到 `main` 由 GitHub Actions 部署到 GitHub Pages（`.gitlab-ci.yml` 是 GitLab Pages 版），支援子路徑與直接開啟店家網址
 
-## 發布到網路（Netlify，拖曳上傳）
+## 發布到網路（GitHub Pages）
 
-不需要 git 或 GitLab，電腦關機後網站照常運作。
+推到 `main` 就由 `.github/workflows/deploy.yml` 跑測試、建置並部署，不用手動上傳。
 
-1. `npm run build:netlify`：驗證資料 → 型別檢查 → 建置，產生 `dist/` 資料夾
-2. 第一次：到 https://app.netlify.com/drop 登入（或註冊）後，把整個 `dist` 資料夾拖到頁面上，完成後會得到一個 `https://xxxx.netlify.app` 網址；可在 Site configuration → Change site name 改成好記的名字
-3. 之後更新：重新執行步驟 1，到該網站的 **Deploys** 頁面，把新的 `dist` 資料夾拖到「Drag and drop your site output folder here」區塊
+- 網站放在子路徑 `/school-food-map/`，`404.html` 是首頁的副本，直接開啟 `/shop/xxx` 也會由網站自己處理路由（這類網址的 HTTP 狀態碼是 404，畫面正常）
+- `robots.txt` 與 `index.html` 的 `noindex`：資料尚在草稿階段，暫不讓搜尋引擎收錄；資料確認完成後再移除
 
-相關設定都在 `public/` 裡，建置時會一起複製到 `dist/`：
-- `_redirects`：直接開啟 `/shop/xxx`、`/tips` 等網址時回傳網站首頁，由網站自己處理路由
-- `_headers`：`assets/` 的程式檔（檔名含內容雜湊）永久快取，再次開啟網站不必重新下載；資料檔每次照常檢查更新
-- `robots.txt` 與 `index.html` 的 `noindex`：資料尚在草稿階段，暫不讓搜尋引擎收錄；資料確認完成、要正式公開時再移除
+## 授權
+
+- 程式碼：MIT，見 [`LICENSE`](LICENSE)
+- 店家、路線與校區資料：© OpenStreetMap contributors，依 [ODbL](https://www.openstreetmap.org/copyright) 授權
 
 ## 店家資料
 填寫流程與欄位說明見 [`data/README.md`](data/README.md)。
